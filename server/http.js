@@ -1,5 +1,5 @@
 import { createHmac } from "node:crypto";
-import { getAdmin } from "./auth.js";
+import { getUser } from "./auth.js";
 import { query } from "./db.js";
 
 export class HttpError extends Error {
@@ -22,10 +22,10 @@ export const handle = (fn) => async (request) => {
   }
 };
 
-export function requireAdmin(request) {
-  const admin = getAdmin(request);
-  if (!admin) throw new HttpError(401, "관리자 로그인이 필요합니다.");
-  return admin;
+export function requireUser(request) {
+  const user = getUser(request);
+  if (!user) throw new HttpError(401, "로그인이 필요합니다.");
+  return user;
 }
 
 // 다른 사이트에서 보낸 변경 요청을 막는다.
