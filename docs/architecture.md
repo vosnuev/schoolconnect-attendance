@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 - 화면: `RequireAuth`가 로그인 확인을 마친 뒤에만 조회 화면을 렌더링한다.
-- 데이터: `Student`와 `AttendanceRecord`의 조회(read)는 `admin`, `user` 역할로 로그인한 경우에만 허용한다.
+- 데이터: `Student`와 `AttendanceRecord`의 조회·수정·삭제는 `admin` 역할만 허용한다. 등록(create)은 공개 신고를 위해 열어 둔다.
 
 ## 설계 원칙
 
