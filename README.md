@@ -2,7 +2,13 @@
 
 > 담당자마다 따로 관리하던 근태 기록을 단일 데이터 원천으로 통합하고, 신청·확인·마감 단계별로 역할을 나눈 업무 프로세스 개선 프로젝트
 
-[라이브 데모](https://school-connect-attendance-2013abfd.base44.app/) · [GitHub 프로필](https://github.com/vosnuev)
+**[라이브 데모](https://schoolconnect-attendance.vercel.app/)** · [초기 버전 (Base44)](https://school-connect-attendance-2013abfd.base44.app/) · [GitHub 프로필](https://github.com/vosnuev)
+
+| 체험 ID | 비밀번호 |
+| --- | --- |
+| `demo@example.com` | `demo1234` |
+
+[로그인 화면](https://schoolconnect-attendance.vercel.app/login)에서 "체험 계정으로 시작"을 누르면 확인·마감 담당자 화면까지 볼 수 있습니다. 체험 계정에는 가상 데이터만 보입니다.
 
 ## 한눈에 보기
 
@@ -89,14 +95,15 @@
 
 ## 접근 제어
 
-신청 화면은 로그인 없이 열리고, 기록 조회와 삭제는 관리자만 할 수 있습니다.
+신청 화면은 로그인 없이 열리고, 기록 조회와 삭제에는 로그인이 필요합니다.
 
 | 화면 | 로그인 | 기록 접근 |
 | --- | --- | --- |
 | 근태 신청, 근태 확인서 제출 | 필요 없음 | 등록만 가능 |
-| 근태 현황, 근태 기록 관리, 마감 담당자 조회 | 관리자 | 조회·삭제 가능 |
+| 근태 현황, 근태 기록 관리, 마감 담당자 조회 | 관리자 | 실제 기록 조회·삭제 |
+| 위와 같은 화면 | 체험 계정 | 가상 기록만 조회·삭제 |
 
-화면을 가리는 것만으로는 데이터 요청을 막을 수 없어, 서버 API가 모든 조회와 삭제 요청에서 관리자 세션을 확인합니다. 자세한 내용은 [설계 결정](docs/decisions-and-limitations.md)에 있습니다.
+화면을 가리는 것만으로는 데이터 요청을 막을 수 없어, 서버 API가 모든 조회와 삭제 요청에서 로그인 세션을 확인합니다. 자세한 내용은 [설계 결정](docs/decisions-and-limitations.md)에 있습니다.
 
 ## Base44에서 독립 운영으로
 
@@ -107,7 +114,7 @@
 | 화면 | Base44 호스팅 | Vercel |
 | 데이터 저장 | Base44 엔티티 | Postgres (`db/schema.sql`) |
 | 권한 검사 | Base44 권한 규칙 | 서버 API (`api/`, `server/`) |
-| 로그인 | Base44 계정 | 관리자 세션 쿠키 |
+| 로그인 | Base44 계정 | 자체 로그인 세션 |
 
 옮기면서 근태 확인서가 저장되지 않던 문제와 엑셀 다운로드가 이전 필드명을 참조하던 문제를 함께 고쳤습니다.
 
@@ -134,6 +141,8 @@ npm test             # 권한, 입력 검증, 요청 제한 테스트
 2. Postgres를 연결해 `DATABASE_URL`을 설정합니다.
 3. `SESSION_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`를 환경 변수로 추가합니다.
 4. 배포하면 DB 테이블이 자동으로 만들어집니다.
+
+Vercel 대신 일반 서버나 컨테이너에 올릴 때는 `Dockerfile`을 사용합니다. Render용 설정은 `render.yaml`에 있으며, 실제 배포는 아직 확인하지 않았습니다.
 
 구성원 번호와 이름은 `DATABASE_URL`을 설정한 뒤 `npm run db:import-students -- students.csv`로 등록합니다. 파일 형식은 한 줄에 `번호,이름`입니다.
 
