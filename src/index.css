@@ -1,0 +1,123 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Helvetica Neue", "Malgun Gothic", sans-serif;
+    --font-heading: var(--font-display);
+    --font-body: var(--font-display);
+
+    /* Apple light palette */
+    --background: 240 20% 99%;
+    --foreground: 240 3% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 3% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 3% 12%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 6% 96%;
+    --secondary-foreground: 240 3% 12%;
+
+    --muted: 240 6% 96%;
+    --muted-foreground: 240 2% 44%;
+
+    --accent: 240 6% 96%;
+    --accent-foreground: 240 3% 12%;
+
+    --destructive: 3 100% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 6% 83%;
+    --input: 240 6% 90%;
+    --ring: 210 100% 45%;
+
+    --chart-1: 210 100% 45%;
+    --chart-2: 189 57% 48%;
+    --chart-3: 135 57% 49%;
+    --chart-4: 35 100% 50%;
+    --chart-5: 280 68% 60%;
+
+    --radius: 0.875rem;
+
+    --sidebar-background: 240 6% 96%;
+    --sidebar-foreground: 240 3% 12%;
+    --sidebar-primary: 210 100% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 100% 96%;
+    --sidebar-accent-foreground: 210 100% 38%;
+    --sidebar-border: 240 6% 88%;
+    --sidebar-ring: 210 100% 45%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 240 6% 96%;
+
+    --card: 240 3% 11%;
+    --card-foreground: 240 6% 96%;
+
+    --popover: 240 3% 11%;
+    --popover-foreground: 240 6% 96%;
+
+    --primary: 210 100% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 3% 18%;
+    --secondary-foreground: 240 6% 96%;
+
+    --muted: 240 3% 18%;
+    --muted-foreground: 240 3% 62%;
+
+    --accent: 240 3% 18%;
+    --accent-foreground: 240 6% 96%;
+
+    --destructive: 3 100% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 3% 22%;
+    --input: 240 3% 22%;
+    --ring: 210 100% 52%;
+
+    --chart-1: 210 100% 52%;
+    --chart-2: 189 57% 55%;
+    --chart-3: 135 57% 55%;
+    --chart-4: 35 100% 55%;
+    --chart-5: 280 68% 66%;
+
+    --sidebar-background: 240 3% 11%;
+    --sidebar-foreground: 240 6% 96%;
+    --sidebar-primary: 210 100% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 100% 18%;
+    --sidebar-accent-foreground: 210 100% 82%;
+    --sidebar-border: 240 3% 20%;
+    --sidebar-ring: 210 100% 52%;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+}
