@@ -20,6 +20,9 @@ create table if not exists attendance_records (
   created_date timestamptz not null default now()
 );
 
+-- 체험 계정으로 만든 가상 기록. 관리자 화면에는 나타나지 않는다.
+alter table attendance_records add column if not exists is_demo boolean not null default false;
+
 create index if not exists attendance_records_date_idx on attendance_records (date);
 create index if not exists attendance_records_created_idx on attendance_records (created_date desc);
 

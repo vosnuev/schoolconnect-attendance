@@ -37,22 +37,23 @@ function cookie(value, maxAge) {
   return `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
 }
 
-export function sessionCookie() {
+export function sessionCookie(role, email) {
   const payload = Buffer.from(
-    JSON.stringify({ email: process.env.ADMIN_EMAIL, exp: Math.floor(Date.now() / 1000) + MAX_AGE }),
+    JSON.stringify({ role, email, exp: Math.floor(Date.now() / 1000) + MAX_AGE }),
   ).toString("base64url");
   return cookie(`${payload}.${sign(payload)}`, MAX_AGE);
 }
 
 export const clearCookie = () => cookie("", 0);
 
-export function getAdmin(request) {
+export function getUser(request) {
   const header = request.headers.get("cookie") || "";
   const token = header.split(/;\s*/).find((part) => part.startsWith(`${COOKIE}=`))?.slice(COOKIE.length + 1);
   const [payload, signature] = (token || "").split(".");
   if (!payload || !signature || !safeEqual(signature, sign(payload))) return null;
-  const { email, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
+  const { role, email, exp } = JSON.parse(Buffer.from(payload, "base64url").toString());
   // 관리자 이메일이 바뀌면 이전 세션은 무효가 된다.
-  if (exp < Date.now() / 1000 || email !== process.env.ADMIN_EMAIL) return null;
-  return { email, role: "admin" };
+  if (exp < Date.now() / 1000) return null;
+  if (role !== "demo" && (role !== "admin" || email !== process.env.ADMIN_EMAIL)) return null;
+  return { email, role };
 }

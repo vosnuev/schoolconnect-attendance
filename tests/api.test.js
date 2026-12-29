@@ -96,6 +96,36 @@ test("관리자는 기록을 삭제할 수 있고 로그아웃하면 쿠키가 �
   assert.match((await call(logout.POST, "POST", "/api/auth/logout")).headers.get("set-cookie"), /Max-Age=0/);
 });
 
+test("체험 계정은 가상 기록만 보고 지울 수 있다", async () => {
+  const demoCookie = async () => {
+    const res = await call(login.POST, "POST", "/api/auth/login", { body: { email: "demo@example.com", password: "demo1234" }, ip: "3.3.3.3" });
+    assert.equal(res.status, 200);
+    return res.headers.get("set-cookie").split(";")[0];
+  };
+  const list = async (cookie) => (await call(records.GET, "GET", "/api/records", { cookie })).json();
+  const admin = (await signIn()).split(";")[0];
+  const before = await list(admin);
+  const demo = await demoCookie();
+  assert.equal((await (await call(me.GET, "GET", "/api/auth/me", { cookie: demo })).json()).user.role, "demo");
+  assert.equal((await list(demo)).length, 9);
+
+  // 실제 명단의 이름과 연락처가 체험 기록에 섞이지 않는다.
+  const parent = { ...student, student_name: null, student_number: 7, submitted_by_role: "학부모", parent_name: "홍부모", relationship: "부", contact_info: "연락처" };
+  assert.equal((await call(records.POST, "POST", "/api/records", { body: parent, cookie: demo })).status, 201);
+  const mine = (await list(demo)).find((r) => r.parent_name === "홍부모");
+  assert.deepEqual([mine.student_name, mine.contact_info], ["7번", null]);
+
+  assert.deepEqual(await list(admin), before);
+  assert.equal((await call(record.DELETE, "DELETE", `/api/records/${before[0].id}`, { cookie: demo })).status, 404);
+  assert.equal((await call(record.DELETE, "DELETE", `/api/records/${mine.id}`, { cookie: demo })).status, 200);
+  await demoCookie();
+  assert.equal((await list(demo)).length, 9);
+
+  await query("update attendance_records set created_date = now() - interval '2 days' where is_demo");
+  await demoCookie();
+  assert.equal((await list(demo)).length, 9);
+});
+
 test("로그인 시도와 신고 횟수를 제한한다", async () => {
   const attempt = () => call(login.POST, "POST", "/api/auth/login", { body: { email: "admin@example.com", password: "wrong" }, ip: "9.9.9.9" });
   for (let i = 0; i < 10; i++) assert.equal((await attempt()).status, 401);
