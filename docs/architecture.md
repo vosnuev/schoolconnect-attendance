@@ -39,7 +39,23 @@ flowchart LR
 ```
 
 - 화면: `RequireAuth`가 로그인 확인을 마친 뒤에만 조회 화면을 렌더링한다.
-- 데이터: `Student`와 `AttendanceRecord`의 조회·수정·삭제는 `admin` 역할만 허용한다. 등록(create)은 공개 신고를 위해 열어 둔다.
+- 데이터: 조회와 삭제 API는 관리자 세션이 있을 때만 응답한다. 등록 API는 공개 신고를 위해 열어 두고 입력 검증과 IP별 횟수 제한을 적용한다.
+
+## 구성
+
+```mermaid
+flowchart LR
+    UI[React 화면] --> API[Vercel Functions]
+    API --> V[권한·입력 검증]
+    V --> DB[(Postgres)]
+```
+
+| 경로 | 역할 |
+| --- | --- |
+| `src/` | 화면 |
+| `api/` | HTTP 엔드포인트 |
+| `server/` | DB 연결, 로그인 세션, 입력 검증 |
+| `db/schema.sql` | 테이블 정의 |
 
 ## 설계 원칙
 
