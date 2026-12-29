@@ -47,7 +47,9 @@ export async function readJson(request) {
 
 // IP 원문은 저장하지 않고 해시만 남긴다.
 export async function rateLimit(request, name, limit, seconds) {
-  const ip = request.headers.get("x-real-ip") || request.headers.get("x-forwarded-for")?.split(",")[0] || "local";
+  // 배포처의 프록시가 직접 채우는 헤더를 우선한다. (Vercel: x-real-ip, Render: cf-connecting-ip)
+  const proxyIp = request.headers.get(process.env.VERCEL ? "x-real-ip" : "cf-connecting-ip");
+  const ip = proxyIp || request.headers.get("x-forwarded-for")?.split(",")[0] || "local";
   const key = `${name}:${createHmac("sha256", process.env.SESSION_SECRET || "").update(ip).digest("hex")}`;
   const [row] = await query(
     `insert into rate_limits as r (key) values ($1)
