@@ -1,6 +1,6 @@
-# SchoolConnect Attendance
+# 근태 업무 프로세스 개선 | SchoolConnect Attendance
 
-> 여러 사람이 기록하던 출결 정보를 하나의 역할 기반 흐름으로 바꾼 학교 출결 관리 웹앱
+> 학교에서 여러 사람이 따로 기록하던 출결을 하나의 역할 기반 흐름으로 바꾼 근태 업무 프로세스 개선 프로젝트
 
 [라이브 데모](https://school-connect-attendance-2013abfd.base44.app/) · [GitHub 프로필](https://github.com/vosnuev)
 
