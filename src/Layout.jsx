@@ -53,7 +53,7 @@ const navigationItems = [
 
 export default function Layout({ children, currentPageName }) {
   const location = useLocation();
-  const { isAuthenticated, logout, navigateToLogin } = useAuth();
+  const { user, isAuthenticated, logout, navigateToLogin } = useAuth();
 
   return (
     <SidebarProvider>
@@ -137,6 +137,11 @@ export default function Layout({ children, currentPageName }) {
             </div>
           </header>
 
+          {user?.role === "demo" && (
+            <p role="status" className="border-b border-border bg-secondary px-4 py-2.5 text-center text-[12px] text-secondary-foreground">
+              체험 계정으로 보는 중입니다. 모두 가상 데이터이며, 실제 개인정보는 입력하지 마세요.
+            </p>
+          )}
           <div className="flex-1 overflow-auto">
             {children}
           </div>

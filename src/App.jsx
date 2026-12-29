@@ -12,7 +12,7 @@ import ParentForm from "@/pages/ParentForm";
 import SubjectTeacherView from "@/pages/SubjectTeacherView";
 
 const inLayout = (page) => <Layout>{page}</Layout>;
-const adminOnly = (page) => inLayout(<RequireAuth>{page}</RequireAuth>);
+const signedInOnly = (page) => inLayout(<RequireAuth>{page}</RequireAuth>);
 
 export default function App() {
   return (
@@ -22,9 +22,9 @@ export default function App() {
           <Route path="/" element={inLayout(<AttendanceForm />)} />
           <Route path="/attendanceform" element={inLayout(<AttendanceForm />)} />
           <Route path="/parentform" element={inLayout(<ParentForm />)} />
-          <Route path="/dashboard" element={adminOnly(<Dashboard />)} />
-          <Route path="/attendancelist" element={adminOnly(<AttendanceList />)} />
-          <Route path="/subjectteacherview" element={adminOnly(<SubjectTeacherView />)} />
+          <Route path="/dashboard" element={signedInOnly(<Dashboard />)} />
+          <Route path="/attendancelist" element={signedInOnly(<AttendanceList />)} />
+          <Route path="/subjectteacherview" element={signedInOnly(<SubjectTeacherView />)} />
           <Route path="/login" element={<Login />} />
           <Route path="*" element={<PageNotFound />} />
         </Routes>
