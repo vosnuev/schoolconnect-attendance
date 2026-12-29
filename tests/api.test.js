@@ -18,7 +18,7 @@ const call = (handler, method, path, { body, cookie, origin = "http://app.test",
   handler(
     new Request(`http://app.test${path}`, {
       method,
-      headers: { host: "app.test", "x-real-ip": ip, ...(origin && { origin }), ...(cookie && { cookie }) },
+      headers: { host: "app.test", "cf-connecting-ip": ip, ...(origin && { origin }), ...(cookie && { cookie }) },
       body: body === undefined ? undefined : JSON.stringify(body),
     }),
   );

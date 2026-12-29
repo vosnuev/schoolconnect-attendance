@@ -3,7 +3,7 @@ import { neon } from "@neondatabase/serverless";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
-  if (process.env.VERCEL_ENV === "production") throw new Error("DATABASE_URL is not set");
+  if (process.env.VERCEL_ENV === "production" || process.env.NODE_ENV === "production") throw new Error("DATABASE_URL is not set");
   console.log("DATABASE_URL이 없어 마이그레이션을 건너뜁니다.");
   process.exit(0);
 }

@@ -33,7 +33,7 @@ export function verifyAdmin(email, password) {
 }
 
 function cookie(value, maxAge) {
-  const secure = process.env.VERCEL ? "; Secure" : "";
+  const secure = process.env.VERCEL || process.env.NODE_ENV === "production" ? "; Secure" : "";
   return `${COOKIE}=${value}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${secure}`;
 }
 
