@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "start": "node server/node.js",
     "test": "node --test tests/",
     "lint": "eslint .",
     "db:migrate": "node scripts/migrate.js",
